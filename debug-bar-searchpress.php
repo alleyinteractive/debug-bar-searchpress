@@ -76,7 +76,7 @@ class Debug_Bar_SearchPress {
 		$count = count( $this->content['es_wp_query_args'] ) + 1;
 		$this->content['es_wp_query_args'][] = "
 		<h4>WordPress Args Request #{$count}</h4>
-		<pre>" . print_r( $args, 1 ) . "</pre>
+		<pre>" . esc_html( print_r( $args, 1 ) ) . "</pre>
 		";
 		return $args;
 	}
@@ -87,9 +87,9 @@ class Debug_Bar_SearchPress {
 		<h4>ES Args #{$count}</h4>
 		<dl>
 			<dt>PHP</dt>
-				<dd><pre>" . print_r( $args, 1 ) . "</pre></dd>
+				<dd><pre>" . esc_html( print_r( $args, 1 ) ) . "</pre></dd>
 			<dt>JSON</dt>
-				<dd><pre>" . json_encode( $args ) . "</pre></dd>
+				<dd><pre>" . esc_html( json_encode( $args ) ) . "</pre></dd>
 		</dl>
 		";
 		return $args;
@@ -101,9 +101,9 @@ class Debug_Bar_SearchPress {
 		<h4>Related Posts Args #{$count}</h4>
 		<dl>
 			<dt>PHP</dt>
-				<dd><pre>" . print_r( $args, 1 ) . "</pre></dd>
+				<dd><pre>" . esc_html( print_r( $args, 1 ) ) . "</pre></dd>
 			<dt>JSON</dt>
-				<dd><pre>" . json_encode( $args ) . "</pre></dd>
+				<dd><pre>" . esc_html( json_encode( $args ) ) . "</pre></dd>
 		</dl>
 		";
 		return $args;
@@ -118,15 +118,15 @@ class Debug_Bar_SearchPress {
 			<h4>HTTP Request #{$count}</h4>
 			<dl>
 				<dt>URL</dt>
-					<dd>{$url}</dd>
+					<dd>" . esc_html( $url ) . "</dd>
 				<dt>Request Body</dt>
-					<dd><pre>{$args['body']}</pre></dd>
+					<dd><pre>" . esc_html( $args['body'] ) . "</pre></dd>
 				<dt>Response (full)</dt>
-					<dd><pre>" . print_r( $response, 1 ) . "</pre></dd>
+					<dd><pre>" . esc_html( print_r( $response, 1 ) ) . "</pre></dd>
 				<dt>Response Body (raw)</dt>
-					<dd><pre>{$body}</pre></dd>
+					<dd><pre>" . esc_html( $body ) . "</pre></dd>
 				<dt>Response Body (decoded)</dt>
-					<dd><pre>" . print_r( json_decode( $body ), 1 ) . "</pre></dd>
+					<dd><pre>" . esc_html( print_r( json_decode( $body ), 1 ) ) . "</pre></dd>
 			</dl>
 			";
 		}
